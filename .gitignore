@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+langchain_demo_result.txt
+resume_result.txt
+result.txt
+resume.txt
