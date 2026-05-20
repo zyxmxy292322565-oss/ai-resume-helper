@@ -28,6 +28,19 @@ def create_llm():
     if not api_key:
         raise ValueError("请配置 DEEPSEEK_API_KEY")
 
+    api_key = api_key.strip()
+
+    if "你的" in api_key or "这里" in api_key or "your_api_key_here" in api_key:
+        raise ValueError("DEEPSEEK_API_KEY 还是占位内容，请填写真实 API Key")
+
+    try:
+        api_key.encode("ascii")
+    except UnicodeEncodeError:
+        raise ValueError("DEEPSEEK_API_KEY 不能包含中文或非英文字符，请检查 Streamlit Secrets")
+
+    if not api_key.startswith("sk-"):
+        raise ValueError("DEEPSEEK_API_KEY 格式可能不正确，通常应以 sk- 开头")
+
     llm = ChatOpenAI(
         model=model,
         api_key=api_key,
